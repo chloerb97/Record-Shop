@@ -1,5 +1,6 @@
 using System;
 using RecordShop.API.Data;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
