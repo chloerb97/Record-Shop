@@ -6,10 +6,8 @@ namespace Record_Shop.Service
 {
     public interface IAlbumService
     {
-        public interface ISpellService
-        {
-            public List<Album> GetAllAlbums();
-        }
+       public List<Album> GetAll();
+    }
         public class AlbumService : IAlbumService
         {
             private readonly IAlbumRepository _albumRepository;
@@ -17,11 +15,11 @@ namespace Record_Shop.Service
             {
                 _albumRepository = albumRepository;
             }
-            public List<Album> GetAllAlbums()
+            public List<Album> GetAll()
             {
                 return _albumRepository.GetAll();
             }
         }
-    }
+    
 }
     

@@ -1,0 +1,8 @@
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.csproj.AssemblyReference.cache
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.AssemblyInfoInputs.cache
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.AssemblyInfo.cs
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.csproj.CoreCompileInputs.cache
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\chloe\source\repos\Record Shop\Record Shop\obj\Debug\net8.0\Record Shop.MvcApplicationPartsAssemblyInfo.cache

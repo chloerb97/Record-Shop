@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Record Shop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e2fd80cda4bb6ac0e496a8ec3b36c9f097d55cd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13caa25f14208db52004d99fee75a43c12f97091")]
 [assembly: System.Reflection.AssemblyProductAttribute("Record Shop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Record Shop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
