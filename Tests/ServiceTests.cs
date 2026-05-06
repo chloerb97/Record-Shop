@@ -7,16 +7,10 @@ namespace Record_Shop.Tests
 {
     public class ServiceTests
     {
-        private AlbumService _albumService;
-        private Mock<IAlbumModel> _albumModelMoq;
-
-        [SetUp]
-        public void Setup()
-        {
-            _albumModelMoq = new Mock<IAlbumModel>();
-            _albumService = new AlbumService(_albumModelMoq.Object);
-        }
-
         [Test]
+        public void GetAllReturnAlbums
+        {
+
+        }
     }
 }
