@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Record_Shop.Model;
 
-    namespace RecordShop.API.Data
+namespace RecordShop.API.Data
     {
         public class AppDbContext : DbContext
         {
@@ -9,7 +10,8 @@
             {
             }
 
-      
+        public DbSet<Album> Albums { get; set; }
+
         }
     }
 
