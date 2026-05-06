@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "Record_Shop.Controllers.AlbumController",
+    "Method": "GetAll",
+    "RelativePath": "albums",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

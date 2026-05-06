@@ -5,7 +5,8 @@ using Record_Shop.Service;
 
 namespace Record_Shop.Controllers
 {
-   [Route("[controller]")]
+   [ApiController]
+   [Route("/albums")]
     public class AlbumController : ControllerBase
     {
         private readonly IAlbumService _albumService;
