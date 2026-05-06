@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Record_Shop.Model;
 using Record_Shop.Repository;
 using Record_Shop.Service;
