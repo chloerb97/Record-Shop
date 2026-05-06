@@ -37,6 +37,11 @@ namespace Record_Shop.Tests
             //Assert = check results
             result.StatusCode.ShouldBe(200); // checcks did we get HTTP 200 ok?
             result.Value.ShouldBeEquivalentTo(testAlbums); // checks if data is same as what we expected
+        }
+
+        [Test]
+        public void GetAlbumById()
+        {
 
         }
 
