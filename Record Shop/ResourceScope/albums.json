@@ -1,0 +1,35 @@
+[
+    {
+        "Id": 1,
+        "Title": "Donuts",
+        "Artist": "J Dilla",
+        "Genre": "HipHop",
+        "ReleaseYear": 2006,
+        "Stock":  10
+
+    },
+    {
+        "Id": 2,
+        "Title": "Baduizm",
+        "Artist": "Erykah Badu",
+        "Genre": "NeoSoul",
+        "ReleaseYear": 1997,
+        "Stock": 5
+    },
+    {
+        "Id": 3,
+        "Title": "Rumours",
+        "Artist": "Fleetwood Mac",
+        "Genre": "Pop Rock",
+        "ReleaseYear": 1977,
+        "Stock": 8
+    },
+    {
+        "Id": 4,
+        "Title": "What's Going On?'",
+        "Artist": "Marvin Gaye",
+        "Genre": "Soul",
+        "ReleaseYear": 1971,
+        "Stock": 13
+    }
+]
