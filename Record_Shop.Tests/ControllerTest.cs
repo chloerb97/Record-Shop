@@ -90,5 +90,86 @@ namespace Record_Shop.Tests
             result.StatusCode.ShouldBe(201);
             result.ActionName.ShouldBe(nameof(_controller.GetById));
         }
+
+        [Test]
+        public async Task GetByArtist_ReturnsOkWithAlbums()
+        {
+            // Arrange
+            var artist = "J Dilla";
+            var albums = new List<Album> { new Album { Id = 1, Artist = "J Dilla" } };
+            _mockService.Setup(s => s.GetByArtistAsync(artist)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _controller.GetByArtist(artist) as OkObjectResult;
+
+            // Assert
+            result.ShouldNotBeNull();
+            result.StatusCode.ShouldBe(200);
+            result.Value.ShouldBe(albums);
+        }
+        [Test]
+        public async Task GetByYear_ReturnsOkWithAlbums()
+        {
+            // Arrange
+            var year = 1997;
+            var albums = new List<Album> { new Album { Id = 2, ReleaseYear = 1997 } };
+            _mockService.Setup(s => s.GetByYearAsync(year)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _controller.GetByYear(year) as OkObjectResult;
+
+            // Assert
+            result.ShouldNotBeNull();
+            result.StatusCode.ShouldBe(200);
+            result.Value.ShouldBe(albums);
+        }
+
+        [Test]
+        public async Task GetByGenre_ReturnsOkWithAlbums()
+        {
+            // Arrange
+            var genre = "HipHop";
+            var albums = new List<Album> { new Album { Id = 1, Genre = "HipHop" } };
+            _mockService.Setup(s => s.GetByGenreAsync(genre)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _controller.GetByGenre(genre) as OkObjectResult;
+
+            // Assert
+            result.ShouldNotBeNull();
+            result.StatusCode.ShouldBe(200);
+            result.Value.ShouldBe(albums);
+        }
+
+        [Test]
+        public async Task GetByName_ReturnsOkWithAlbum()
+        {
+            // Arrange
+            var name = "Donuts";
+            var album = new Album { Id = 1, Title = "Donuts" };
+            _mockService.Setup(s => s.GetByNameAsync(name)).ReturnsAsync(album);
+
+            // Act
+            var result = await _controller.GetByName(name) as OkObjectResult;
+
+            // Assert
+            result.ShouldNotBeNull();
+            result.StatusCode.ShouldBe(200);
+            result.Value.ShouldBe(album);
+        }
+
+        [Test]
+        public async Task GetByName_NonExistingName_ReturnsNotFound()
+        {
+            // Arrange
+            _mockService.Setup(s => s.GetByNameAsync("Fake"))
+                        .ReturnsAsync((Album?)null);
+
+            // Act
+            var result = await _controller.GetByName("Fake");
+
+            // Assert
+            result.ShouldBeOfType<NotFoundResult>();
+        }
     }
 }

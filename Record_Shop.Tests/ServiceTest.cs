@@ -57,5 +57,64 @@ namespace Record_Shop.Tests
             // Assert
             result.ShouldBe(album);
         }
+        [Test]
+        public async Task GetByArtistAsync_ReturnsAlbums()
+        {
+            // Arrange
+            var artist = "J Dilla";
+            var albums = new List<Album> { new Album { Id = 1, Artist = "J Dilla" } };
+            _mockRepo.Setup(r => r.GetByArtistAsync(artist)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _service.GetByArtistAsync(artist);
+
+            // Assert
+            result.ShouldBe(albums);
+        }
+
+        [Test]
+        public async Task GetByYearAsync_ReturnsAlbums()
+        {
+            // Arrange
+            var year = 1997;
+            var albums = new List<Album> { new Album { Id = 2, ReleaseYear = 1997 } };
+            _mockRepo.Setup(r => r.GetByYearAsync(year)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _service.GetByYearAsync(year);
+
+            // Assert
+            result.ShouldBe(albums);
+        }
+
+        [Test]
+        public async Task GetByGenreAsync_ReturnsAlbums()
+        {
+            // Arrange
+            var genre = "HipHop";
+            var albums = new List<Album> { new Album { Id = 1, Genre = "HipHop" } };
+            _mockRepo.Setup(r => r.GetByGenreAsync(genre)).ReturnsAsync(albums);
+
+            // Act
+            var result = await _service.GetByGenreAsync(genre);
+
+            // Assert
+            result.ShouldBe(albums);
+        }
+
+        [Test]
+        public async Task GetByNameAsync_ReturnsAlbum()
+        {
+            // Arrange
+            var name = "Donuts";
+            var album = new Album { Id = 1, Title = "Donuts" };
+            _mockRepo.Setup(r => r.GetByNameAsync(name)).ReturnsAsync(album);
+
+            // Act
+            var result = await _service.GetByNameAsync(name);
+
+            // Assert
+            result.ShouldBe(album);
+        }
     }
 }

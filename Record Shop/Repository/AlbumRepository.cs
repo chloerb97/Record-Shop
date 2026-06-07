@@ -80,9 +80,14 @@ namespace Record_Shop.Repository
         }
         public async Task<IEnumerable<Album>> GetByGenreAsync(string genre)
         {
+            // Ensure we handle potential nulls, whitespace, and case sensitivity
+            if (string.IsNullOrWhiteSpace(genre)) return Enumerable.Empty<Album>();
+
+            var normalizedGenre = genre.Trim().ToLower();
+
             return await _context.Albums
-                .Where(a => a.Genre.ToLower().Contains(genre.ToLower()))
-                .ToListAsync();
+                                 .Where(a => a.Genre != null && a.Genre.Trim().ToLower() == normalizedGenre)
+                                 .ToListAsync();
         }
         public async Task<Album?> GetByNameAsync(string name)
         {
