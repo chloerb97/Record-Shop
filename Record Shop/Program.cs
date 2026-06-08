@@ -24,9 +24,47 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    dbContext.Database.EnsureDeleted(); // Wipes it
-    dbContext.Database.EnsureCreated(); // Recreates it based on your AppDbContext (including your seed data!)
+    try
+    {
+        dbContext.Database.EnsureDeleted();
+        dbContext.Database.EnsureCreated();
+    }
+    catch (Exception ex)
+    {
+        // This will print the ACTUAL error to your Output window
+        Console.WriteLine($"DATABASE ERROR: {ex.Message}");
+        if (ex.InnerException != null)
+            Console.WriteLine($"INNER ERROR: {ex.InnerException.Message}");
+        throw; // Still crash so we know something went wrong
+    }
 }
+
+// --- NEW: Global Exception Handler ---
+app.UseExceptionHandler(exceptionHandlerApp =>
+{
+    exceptionHandlerApp.Run(async context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        context.Response.ContentType = "application/json";
+
+        await context.Response.WriteAsJsonAsync(new
+        {
+            StatusCode = 500,
+            Message = "An internal server error occurred. Please try again later.",
+            // You can add context.Features.Get<IExceptionHandlerFeature>() here if you want more details
+        });
+    });
+});
+
+// Seed Database logic...
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    dbContext.Database.EnsureDeleted();
+    dbContext.Database.EnsureCreated();
+}
+
+// ... existing configuration below
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
